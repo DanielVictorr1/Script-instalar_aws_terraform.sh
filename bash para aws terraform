@@ -1,0 +1,75 @@
+🧩 Script: instalar_aws_terraform.sh
+#!/bin/bash
+# ==============================================================
+# Script de instalação automática do AWS CLI e Terraform no WSL2
+# Compatível com Ubuntu / Debian
+# ==============================================================
+set -e  # para o script se algo der errado
+
+echo "🔄 Atualizando pacotes..."
+sudo apt update -y && sudo apt upgrade -y
+
+echo "📦 Instalando dependências..."
+sudo apt install -y unzip curl gnupg software-properties-common apt-transport-https
+
+# ==============================================================
+# INSTALAR AWS CLI
+# ==============================================================
+echo "🌐 Baixando e instalando AWS CLI v2..."
+cd /tmp
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip -q awscliv2.zip
+sudo ./aws/install
+
+echo "✅ AWS CLI instalado com sucesso!"
+aws --version
+
+# ==============================================================
+# INSTALAR TERRAFORM
+# ==============================================================
+echo "🌐 Adicionando repositório oficial da HashiCorp..."
+curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | \
+  sudo tee /etc/apt/sources.list.d/hashicorp.list
+
+echo "📦 Instalando Terraform..."
+sudo apt update && sudo apt install -y terraform
+
+echo "✅ Terraform instalado com sucesso!"
+terraform -version
+
+echo "🎉 Instalação concluída com sucesso!"
+echo "Agora você pode usar os comandos: aws configure e terraform init"
+
+🧰 Como usar:
+
+No seu WSL2 (Ubuntu), crie o arquivo:
+
+nano instalar_aws_terraform.sh
+
+
+Cole o conteúdo acima e salve (Ctrl + O, Enter, Ctrl + X).
+
+Dê permissão para execução:
+
+chmod +x instalar_aws_terraform.sh
+
+
+Execute:
+
+./instalar_aws_terraform.sh
+
+
+Após terminar, teste:
+
+aws --version
+terraform -version
+
+💡 Dica extra
+
+Depois de instalar:
+
+aws configure
+
+
+E coloque suas credenciais (Access Key e Secret Key) para conectar com sua conta AWS.
